@@ -1,7 +1,12 @@
-# temperature_alert.py
+# temp_alert.py
+import sys
+
+if len(sys.argv) < 2:
+    print("Usage: python temp_alert.py <temperature_in_C>")
+    sys.exit(1)
 
 try:
-    temp = float(input("Enter temperature in °C: "))
+    temp = float(sys.argv[1])
 
     if temp < 15:
         print("Cold")
@@ -11,4 +16,4 @@ try:
         print("Hot")
 
 except ValueError:
-    print("Please enter a valid number.")
+    print("Please provide a valid number for temperature.")
